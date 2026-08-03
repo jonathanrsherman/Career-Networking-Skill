@@ -1,0 +1,519 @@
+{
+  "meta": {
+    "title": "Career Networking Dashboard — Multi-Iteration Build",
+    "user": "Jonathan Sherman",
+    "user_context": "Digital Success Partner at World Economic Forum; CEO of Return Records; NYC-based; active job search for Director-level AI adoption / digital transformation / partnerships roles at $175K–$230K+",
+    "session_date": "2026-05-17",
+    "final_deliverables": [
+      "/mnt/user-data/outputs/Career_Networking_Dashboard.html (11.59 MB, single-file HTML)",
+      "/mnt/user-data/outputs/Jonathan_Sherman_Contact_Book_Cleaned_2026-05-17.csv (8.46 MB, 43,471 rows)"
+    ],
+    "conversation_arc": "Multi-iteration build starting from raw 43,471-contact CSV → dark editorial dashboard → light WEF/Deloitte theme → mono-blue theme → WEF-aligned blue with top-5 leads hero → 5-feature expansion (Resume/CoverLetter generator, CSV import, Email generator, cleaned locations/pipeline, LinkedIn-style industries) → cleaned CSV export"
+  },
+  "source_data": {
+    "input_file": "/mnt/user-data/uploads/Jonathan_Sherman_s_Contact_Book__Updated_2026-05-16_.csv",
+    "raw_rows": 43498,
+    "raw_columns": [
+      "Full Name",
+      "Location",
+      "Job Title",
+      "Job Company",
+      "Job Industry",
+      "Primary Skill(s)",
+      "Email Address (if available)",
+      "Phone Number (if available)",
+      "How I know them",
+      "Relationship Priority",
+      "Job Team",
+      "Data Source",
+      "Notes"
+    ],
+    "records_kept_after_cleanup": 43471,
+    "records_dropped": 27
+  },
+  "architecture": {
+    "pattern": "Single self-contained HTML file with embedded JSON data payload",
+    "files": {
+      "prep_script": "/home/claude/prep_data.py (Python; reads source CSV → dashboard_data.json)",
+      "template": "/home/claude/dashboard_template.html (~3000 lines, has __DATA_PLACEHOLDER__ token)",
+      "data_payload": "/home/claude/dashboard_data.json (~11.5 MB; stats + 43,471 records + embedded Jonathan profile)",
+      "merge_command": "template.replace('__DATA_PLACEHOLDER__', json_data.replace('</script>', '<\\\\/script>'))"
+    },
+    "no_dependencies": "No CDNs, no external fonts, no external images. Fully offline-capable. Font stack: 'Helvetica Neue', Helvetica, Arial, sans-serif. Charts are SVG/CSS (no chart library).",
+    "persistence": "localStorage key 'jrs_dashboard_user_contacts_v1' for CSV-imported contacts"
+  },
+  "design_system": {
+    "palette_evolution": [
+      "v1: Editorial dark theme (Fraunces serif + Geist sans + Geist Mono), amber/teal accent",
+      "v2: Light theme, WEF navy + Deloitte green accent, Helvetica throughout, no italics",
+      "v3: Mono blue palette (no green), 9-shade blue ladder, email harvester added",
+      "v4 (final): WEF-aligned blue: --blue-900 #0E1A3A → --blue-700 #1A2849 → --blue-500 #1F4886 (signature) → --blue-400 #2A5BA8 (accent) → --blue-200 #9BB4DD → --blue-100 #CFDDEF"
+    ],
+    "typography": "'Helvetica Neue', Helvetica, Arial, sans-serif everywhere. Weight contrast (300/400/500/600/700). No italics. tabular-nums.",
+    "layout": "Light theme with subtle blue radial gradients; shadows 0 1px 2px rgba(14,26,58,0.05); soft dividers.",
+    "user_preferences_enforced": [
+      "Strict mono-blue + black/white/gray only (no green, no other colors)",
+      "Helvetica only, no italics",
+      "WEF-style institutional design (Davos panel feel)",
+      "De-emphasize raw counts, lead with actionable content"
+    ]
+  },
+  "dashboard_sections": {
+    "header_tabs": [
+      "01 · Overview",
+      "02 · Leads",
+      "03 · Match",
+      "04 · Emails",
+      "+ Import (CTA)"
+    ],
+    "section_01_overview": {
+      "title": "Where to Focus",
+      "hero_replaced": "Original giant 43,471 total was replaced with top-5 warmest leads strip",
+      "components": [
+        "Top 5 warmest leads — clickable mailto cards, company-diversity dedup (5 different orgs), score-ranked, tag chips, rank numbers 01–05",
+        "Compact stats strip below: Network · 43,471 contacts · 24,463 emails · 13,312 tier 1+warm · X senior · 2,186 in NY · active since Sept 2006",
+        "Priority row (7 cards, intensity-laddered blue bars by tier)",
+        "Industry bars (Top 12) — LinkedIn-style buckets, Personal/* filtered out",
+        "Company bars (Top 12) — junk removed",
+        "Location + Pipeline Signals bars",
+        "Segment Matrix (4 rows × 5 cols, clickable to Lead Finder)"
+      ]
+    },
+    "section_02_leads": {
+      "components": [
+        "4 preset cards (Job Search / Return Records / Songwriting Camp / Recruiters)",
+        "Tag chips (AI/Tech/Music/NY/Senior/Email/Recruiter)",
+        "Priority dropdown, debounced search",
+        "Paginated table (50/page)",
+        "CSV export"
+      ]
+    },
+    "section_03_match": {
+      "components": [
+        "JD matcher form: Company / Industry / Keywords",
+        "Word-boundary scoring, directional company match, threshold gating",
+        "Returns top 30 with score badges + why-chips",
+        "NEW: Generate Outreach button on every match card → opens Outreach modal"
+      ]
+    },
+    "section_04_emails": {
+      "components": [
+        "NEW: JD-context textarea for personalized drafts",
+        "3 filter inputs (Company / Location / Title keyword), AND-combined",
+        "Must-have-email filter",
+        "Per-row Copy button + NEW Draft Email button",
+        "Copy All (BCC-ready, deduped)",
+        "Export CSV, 200-row render cap"
+      ]
+    },
+    "modals": {
+      "import_modal": "CSV upload zone (drag/drop or click), auto-column-detection, dedupe preview, confirm-to-add",
+      "outreach_modal": "Contact banner + Cover Letter draft textarea (mailto integrated) + Top-6 resume bullets + AI prompt block"
+    }
+  },
+  "data_cleanup_transformations": {
+    "industry_classification": {
+      "method": "LinkedIn/NAICS-style bucket regex matching against title + industry + company + skills + how-known blob",
+      "buckets_defined": 29,
+      "top_buckets_after_cleanup": [
+        {
+          "bucket": "Music",
+          "count": 7542
+        },
+        {
+          "bucket": "Government Administration",
+          "count": 4211
+        },
+        {
+          "bucket": "Management Consulting",
+          "count": 2145
+        },
+        {
+          "bucket": "Information Technology & Services",
+          "count": 1428
+        },
+        {
+          "bucket": "Higher Education",
+          "count": 1367
+        },
+        {
+          "bucket": "Legal Services",
+          "count": 1282
+        },
+        {
+          "bucket": "Recruiting / Staffing",
+          "count": 872
+        },
+        {
+          "bucket": "Apparel & Fashion",
+          "count": 788
+        },
+        {
+          "bucket": "International Affairs",
+          "count": 557
+        },
+        {
+          "bucket": "Marketing & Advertising",
+          "count": 379
+        }
+      ],
+      "pseudo_industries_suppressed": [
+        "Personal / Gmail Network",
+        "Personal / Professional Contacts",
+        "Personal / Imported Contacts",
+        "Personal / Professional Network",
+        "Personal / Promotion List",
+        "Education / University Network",
+        "General / Unspecified",
+        "Promotion Contact",
+        "Distribution List"
+      ]
+    },
+    "location_unification": {
+      "method": "Alias table with reverse lookup (longest alias wins), plus substring matching for messy inputs",
+      "cities_unified": 25,
+      "washington_dc_consolidation": {
+        "aliases_captured": [
+          "Washington DC",
+          "Washington D.C.",
+          "District of Columbia",
+          "DC",
+          "DMV",
+          "Arlington VA",
+          "Alexandria VA",
+          "Bethesda MD",
+          "Silver Spring MD"
+        ],
+        "final_count": 1853,
+        "up_from": 1622
+      },
+      "new_york_ny_consolidation": {
+        "aliases_captured": [
+          "New York",
+          "NYC",
+          "Manhattan",
+          "Brooklyn",
+          "Queens",
+          "Bronx",
+          "Staten Island",
+          "NY Metropolitan Area"
+        ],
+        "final_count": 2186
+      },
+      "top_locations_after_cleanup": [
+        {
+          "location": "New York, NY",
+          "count": 2186
+        },
+        {
+          "location": "Washington, DC",
+          "count": 1853
+        },
+        {
+          "location": "Los Angeles, CA",
+          "count": 375
+        },
+        {
+          "location": "London, UK",
+          "count": 238
+        },
+        {
+          "location": "Chicago, IL",
+          "count": 191
+        },
+        {
+          "location": "San Francisco, CA",
+          "count": 149
+        },
+        {
+          "location": "Amsterdam, Netherlands",
+          "count": 140
+        },
+        {
+          "location": "Boston, MA",
+          "count": 122
+        },
+        {
+          "location": "Austin, TX",
+          "count": 122
+        },
+        {
+          "location": "Nashville, TN",
+          "count": 77
+        }
+      ],
+      "unique_locations_final": 719
+    },
+    "company_cleanup": {
+      "junk_values_removed": [
+        "Friend",
+        "Mail",
+        "Networking",
+        "Student",
+        "American",
+        "BAH",
+        "Hous",
+        "IMF",
+        "E",
+        "(?)",
+        "A",
+        "The",
+        "Contact",
+        "School",
+        "Alumni",
+        "Reply",
+        "RE:",
+        "FW:",
+        "FWD:",
+        "N/A",
+        "Various",
+        "Unknown",
+        "Self-Employed",
+        "Freelance",
+        "Independent",
+        "Music"
+      ],
+      "top_companies_after_cleanup": [
+        {
+          "company": "Deloitte",
+          "count": 2335
+        },
+        {
+          "company": "The Ethereal / NYFW 2025",
+          "count": 902
+        },
+        {
+          "company": "Booz Allen Hamilton",
+          "count": 506
+        },
+        {
+          "company": "Return Records Community",
+          "count": 486
+        },
+        {
+          "company": "Georgetown University / SPS",
+          "count": 458
+        },
+        {
+          "company": "Seeds of Peace",
+          "count": 374
+        },
+        {
+          "company": "American University / Roosevelt Institute",
+          "count": 364
+        },
+        {
+          "company": "U.S. Department of State",
+          "count": 362
+        },
+        {
+          "company": "SoundExchange",
+          "count": 244
+        },
+        {
+          "company": "Graduate Admissions",
+          "count": 172
+        }
+      ]
+    },
+    "tag_computation": {
+      "tags": [
+        "tech",
+        "ai",
+        "music",
+        "ny",
+        "senior",
+        "email",
+        "recruiter"
+      ],
+      "tech_terms": "technology, software, engineer, data, platform, cloud, saas, cyber, digital, salesforce, product manager, etc.",
+      "ai_terms": "ai, artificial intelligence, gpt, llm, generative, ml, openai, anthropic, claude, data science, nlp, agent, etc.",
+      "music_terms": "music, record, label, a&r, artist, dj, producer, songwriter, spotify, sync, royalty, etc.",
+      "senior_titles": "chief, ceo/cto/cfo/coo/cmo/cio, president, evp/svp/vp, head of, director, partner, principal, founder, managing director, general manager, etc.",
+      "recruiter_terms": "recruiter, recruiting, talent acquisition, staffing, sourcer, headhunter, executive search"
+    },
+    "relationship_score": {
+      "formula": "PRIORITY_WEIGHT (25/20/15/12/8/3/1) + tag bonuses (+5 senior, +5 email, +4 ai, +3 tech, +3 ny)",
+      "priority_weights": {
+        "Tier 1 Target": 25,
+        "Warm Referral": 20,
+        "Strategic Contact": 15,
+        "Music Network": 12,
+        "Institutional Contact": 8,
+        "Dormant Contact": 3,
+        "Unknown": 1
+      }
+    }
+  },
+  "pipeline_signals": {
+    "method": "Relationship-status-based aggregations (replaces prior tag-intersection signals)",
+    "signals": [
+      {
+        "label": "Tier 1 Targets with email",
+        "count": 4497
+      },
+      {
+        "label": "Warm Referrals with email",
+        "count": 8815
+      },
+      {
+        "label": "Strategic Contacts · senior · email",
+        "count": 132
+      },
+      {
+        "label": "Tier 1 + Warm in NYC",
+        "count": 614
+      },
+      {
+        "label": "Music Network with email",
+        "count": 4106
+      },
+      {
+        "label": "Music Network · senior",
+        "count": 460
+      },
+      {
+        "label": "Recruiters · Tier 1 · email",
+        "count": 1513
+      },
+      {
+        "label": "Strategic Contacts in NYC",
+        "count": 1263
+      },
+      {
+        "label": "AI experts · Warm + Tier 1",
+        "count": 109
+      },
+      {
+        "label": "Senior · Tier 1 + Warm · email",
+        "count": 692
+      },
+      {
+        "label": "Institutional · senior · email",
+        "count": 210
+      }
+    ]
+  },
+  "features_delivered": {
+    "1_resume_and_cover_letter_generator": {
+      "location": "Match tab → Generate Outreach button on every match card",
+      "output": "Modal with (a) dated cover letter draft (300 words), (b) top 6 of 22 resume bullets ranked by JD-keyword overlap, (c) ready-to-paste AI prompt for Claude/ChatGPT",
+      "theme_detection": "6 themes detected from JD keywords: ai / transform / partnerships / customer / product / music. Top 2 themes drive the opening paragraph tailoring.",
+      "resume_bullets_embedded": 22,
+      "resume_bullets_source": "5 experience blocks: WEF (6 bullets), Return Records (6), SoundExchange (3), Deloitte (4), Booz Allen (3)",
+      "mailto_integration": "Cover letter body + subject pre-filled into user's email client",
+      "copy_actions": "Copy Letter, Copy Bullets (all 6), Copy Prompt"
+    },
+    "2_csv_import_new_connections": {
+      "location": "Header + Import button → CSV Import modal",
+      "supported_formats": "Master schema (Full Name/Job Title/Job Company/Email/Location) + LinkedIn export (First Name/Last Name/Email Address/Company/Position)",
+      "column_detection": "Auto-mapped via regex on normalized headers",
+      "dedup_method": "email match OR (name + company) match against existing 43K records",
+      "persistence": "localStorage key jrs_dashboard_user_contacts_v1; survives page reload",
+      "post_import_refresh": "Top Leads, Stats Strip, Lead Finder filters, Match, Email Harvest all re-render with new contacts included",
+      "csv_parser": "Custom RFC4180-ish parser (handles quoted fields, escaped quotes, newlines within cells)"
+    },
+    "3_email_generator": {
+      "location": "Emails tab → Draft Email button on every email card",
+      "jd_context_input": "Textarea at top of Emails results — pastes JD text or role description",
+      "output": "Modal with (a) 120-word personalized outreach email draft, (b) mailto link with subject + body pre-filled, (c) AI prompt for refinement",
+      "personalization": "Uses contact's first name + company name; theme-driven opening paragraph based on JD keyword detection"
+    },
+    "4_location_and_pipeline_cleanup": {
+      "location_fix": "25 canonical cities with alias tables (DC variants → 'Washington, DC', NY variants → 'New York, NY', etc.)",
+      "pipeline_fix": "11 signals now driven by relationship status combinations (Tier 1 + email, Warm Referrals + email, Strategic + senior + email, etc.) instead of tag intersections",
+      "location_junk_removed": "'Education / University Network', 'Personal / *' entries excluded from location field"
+    },
+    "5_industries_and_company_cleanup": {
+      "industry_fix": "29 LinkedIn-style buckets (Music, Government Administration, Management Consulting, IT & Services, Higher Education, Legal Services, Recruiting/Staffing, Apparel & Fashion, International Affairs, Marketing & Advertising, etc.)",
+      "company_fix": "Company field now excludes noise values (Friend, Mail, Networking, Student, Reply, American, etc.); shows actual employers",
+      "pseudo_industry_suppression": "'Personal / Gmail Network', 'Personal / Professional Contacts', 'Personal / Imported Contacts' etc. no longer shown as industries — these describe source, not industry"
+    }
+  },
+  "embedded_profile_for_generators": {
+    "name": "Jonathan Russell Sherman",
+    "email": "jonathan.r.sherman@gmail.com",
+    "phone": "(301) 335-2794",
+    "location": "New York, NY",
+    "linkedin": "linkedin.com/in/jrsherman18",
+    "headline": "Director · AI Adoption, Digital Transformation & Strategic Partnerships",
+    "experience_summary": [
+      "World Economic Forum · Digital Success Partner · June 2023 – Present (6 bullets: 400+ AI agents governed, Davos 2026 livestream 40M+ viewers, 200+ OpenAI-partnered trainings, 5K+ participants supported, 1.1K+ Salesforce migrations, Forum Spaces CoE)",
+      "Return Records · CEO · June 2021 – Present (6 bullets: AI music discovery agents, 50+ albums / 3M+ Spotify streams, 40+ sponsors, 70+ artists, 50+ events / $300K revenue / 8.7M impressions, 2 songwriting camps)",
+      "SoundExchange · Senior Business Analyst · Nov 2021 – May 2023 (3 bullets: 13K+ works analyzed, OAC migration 650+ tables / 59M+ works, 6K+ lines SQL)",
+      "Deloitte Consulting · Technology Strategy Consultant · Mar 2019 – Oct 2021 (4 bullets: Music Industry Practice 700+ practitioners / 10 countries / 20+ clients, $800K AI fan platform, $50M USPTO award)",
+      "Booz Allen Hamilton · Technology Senior Consultant · May 2017 – Mar 2019 (3 bullets: $4B+ DoD IT audit, 4000+ data centers, 30K+ devices DISA)"
+    ],
+    "education": [
+      "Georgetown University · M.S. Technology Management · 2024",
+      "American University · B.A. International Relations · 2013"
+    ],
+    "skills": [
+      "AI Adoption Strategy",
+      "Digital Transformation",
+      "Change Management",
+      "Stakeholder Engagement",
+      "Strategic Partnerships",
+      "Enterprise Platforms",
+      "Salesforce",
+      "Product Management",
+      "Customer Success",
+      "Program Management",
+      "Live Event Production",
+      "Music Industry"
+    ]
+  },
+  "iteration_history": [
+    {
+      "iteration": 1,
+      "milestone": "Initial build — editorial dark theme (Fraunces serif + Geist), amber/teal accent, 4 tabs, basic aggregations"
+    },
+    {
+      "iteration": 2,
+      "milestone": "Light theme swap — WEF navy + Deloitte green accent, Helvetica throughout (no italics)"
+    },
+    {
+      "iteration": 3,
+      "milestone": "Mono blue palette (no green), 9-shade blue ladder, added 4th tab: Email Harvester"
+    },
+    {
+      "iteration": 4,
+      "milestone": "WEF-aligned blue (#0E1A3A → #1F4886 → #CFDDEF), replaced giant total with top-5 warmest leads hero, company-diversity dedup"
+    },
+    {
+      "iteration": 5,
+      "milestone": "5-feature expansion: Resume/CoverLetter generator, CSV import + localStorage, Email generator, location + pipeline cleanup, LinkedIn-style industries + company cleanup"
+    },
+    {
+      "iteration": 6,
+      "milestone": "Cleaned CSV export for use as new master file"
+    }
+  ],
+  "reusable_prompts": {
+    "one_line_rebuild": "Build me a self-contained HTML career networking dashboard from my contact CSV (43K+ contacts). Strict WEF-blue palette, Helvetica only. Four tabs — Overview (top 5 warmest leads + compact stats, priority breakdown, industry/company/location/pipeline bars, segment matrix), Leads (filter + search + export), Match (JD-keyword scoring with Generate Outreach button that produces a tailored cover letter, top 6 resume bullets, and an AI prompt), Emails (filter contacts with emails, JD-context input, Draft Email button per row). Plus a + Import button for adding new connections via CSV with localStorage persistence. Industries should follow LinkedIn/NAICS buckets, locations unified (DC variants → 'Washington, DC', NY variants → 'New York, NY'), company field cleaned of junk values. Single output file in /mnt/user-data/outputs/.",
+    "notes_for_fresh_chat": [
+      "Attach the cleaned CSV (Jonathan_Sherman_Contact_Book_Cleaned_2026-05-17.csv) so cleaned industries/locations carry forward",
+      "Attach resume content or a resume file so the generator has material to embed",
+      "Attach the built dashboard as reference upload for palette/structure fidelity",
+      "Expect ~3000 lines of HTML/CSS/JS + Python data prep; single-shot rebuilds may make different design choices"
+    ]
+  },
+  "known_limitations": {
+    "not_persisted_across_sessions": "Match results, Email harvest filter state, generated drafts",
+    "persisted": "CSV-imported contacts (localStorage)",
+    "cached_in_json": "Industry/Location/Company aggregations, Pipeline Signals — re-run prep_data.py to refresh",
+    "cover_letter_theme_cap": "Detects 2 of 6 themes max; AI prompt block is the escape hatch for JDs spanning more",
+    "match_scoring": "Keyword-driven, not semantic — specific company names + exact role nouns work best",
+    "top_5_leads": "Company-diversity dedup means 5 different orgs; tiebreaker is tag count then alphabetical",
+    "dropped_columns_from_source": "Job Team, Data Source, Notes — kept the raw CSV as source of truth if these are needed downstream"
+  },
+  "success_metrics_alignment": {
+    "user_goal": "Secure Director-level role at $175K–$230K+ compensation, 60-90 day timeline",
+    "dashboard_supports": [
+      "5–10 conversations/week — Top Leads + Email Harvest surface warm contacts fast",
+      "2–4 interviews/week — Match tab converts JDs into ranked outreach targets",
+      "20–40% outreach response rate — Personalized cover letters + emails via generator",
+      "Weekly cadence — 20–30 applications, 25–50 outreach messages, 5–10 conversations"
+    ]
+  }
+}

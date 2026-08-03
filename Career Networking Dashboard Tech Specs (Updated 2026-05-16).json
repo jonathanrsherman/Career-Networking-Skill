@@ -1,0 +1,866 @@
+{
+  "dashboard_metadata": {
+    "dashboard_name": "Career Networking Dashboard",
+    "version": "1.0.0",
+    "created_for": "Jonathan Sherman",
+    "source_project": "LinkedIn Connections and Professional Network Master CSV Consolidation",
+    "primary_dataset": "linkedin_connections_dashboard_with_gmail_priority_all_contacts_to_date_batch31_return_singers_foreign_student_venue_waynflete.csv",
+    "dataset_type": "contact_relationship_intelligence",
+    "record_grain": "one row per normalized contact",
+    "description": "Business intelligence configuration for analyzing a consolidated professional, institutional, recruiting, music, and career networking database.",
+    "privacy_policy": {
+      "exclude_sensitive_fields": true,
+      "excluded_fields": [
+        "date_of_birth",
+        "passport_number",
+        "clearance_information",
+        "street_address",
+        "home_address",
+        "security_disclosure",
+        "travel_disclosure",
+        "residence_details",
+        "government_security_sensitive_notes"
+      ],
+      "allowed_contact_fields": [
+        "full_name",
+        "location",
+        "job_title",
+        "job_company",
+        "job_team",
+        "job_industry",
+        "primary_skills",
+        "email_address",
+        "phone_number",
+        "how_i_know_them",
+        "data_source",
+        "notes_context",
+        "relationship_priority"
+      ]
+    }
+  },
+  "canonical_schema": {
+    "columns": [
+      {
+        "name": "Full Name",
+        "type": "string",
+        "required": true,
+        "normalized_field": "full_name"
+      },
+      {
+        "name": "Location",
+        "type": "string",
+        "required": false,
+        "normalized_field": "location"
+      },
+      {
+        "name": "Job Title",
+        "type": "string",
+        "required": false,
+        "normalized_field": "job_title"
+      },
+      {
+        "name": "Job Company",
+        "type": "string",
+        "required": false,
+        "normalized_field": "job_company"
+      },
+      {
+        "name": "Job Team (if available)",
+        "type": "string",
+        "required": false,
+        "normalized_field": "job_team"
+      },
+      {
+        "name": "Job Industry",
+        "type": "string",
+        "required": false,
+        "normalized_field": "job_industry"
+      },
+      {
+        "name": "Primary Skill(s)",
+        "type": "string",
+        "required": false,
+        "normalized_field": "primary_skills"
+      },
+      {
+        "name": "Email Address (if available)",
+        "type": "string",
+        "required": false,
+        "normalized_field": "email_address"
+      },
+      {
+        "name": "Phone Number (if available)",
+        "type": "string",
+        "required": false,
+        "normalized_field": "phone_number"
+      },
+      {
+        "name": "How I know them",
+        "type": "string",
+        "required": false,
+        "normalized_field": "how_i_know_them"
+      },
+      {
+        "name": "Data Source",
+        "type": "string",
+        "required": false,
+        "normalized_field": "data_source"
+      },
+      {
+        "name": "Notes/Context",
+        "type": "string",
+        "required": false,
+        "normalized_field": "notes_context"
+      },
+      {
+        "name": "Relationship Priority",
+        "type": "string",
+        "required": false,
+        "normalized_field": "relationship_priority"
+      }
+    ]
+  },
+  "final_network_snapshot": {
+    "total_contacts": 43498,
+    "contacts_with_email": 24454,
+    "contacts_with_phone": 6111,
+    "contacts_with_job_title_or_company": 32483,
+    "contacts_with_company_email_domains": 21984,
+    "music_related_contacts": 12216,
+    "tech_related_contacts": 8794,
+    "ai_related_contacts": 1605,
+    "mid_senior_level_contacts": 9105,
+    "new_york_contacts": 3633
+  },
+  "relationship_priority_distribution": {
+    "Warm Referral": 14072,
+    "Strategic Contact": 9595,
+    "Music Network": 6395,
+    "Institutional Contact": 5792,
+    "Tier 1 Target": 4593,
+    "Unknown": 1677,
+    "Dormant Contact": 1374
+  },
+  "dashboard_pages": [
+    {
+      "page_id": "executive_overview",
+      "page_title": "Executive Overview",
+      "widgets": [
+        "kpi_total_contacts",
+        "kpi_contacts_with_email",
+        "kpi_contacts_with_phone",
+        "kpi_contacts_with_job_title_or_company",
+        "kpi_company_domain_contacts",
+        "relationship_priority_donut",
+        "industry_distribution_bar",
+        "location_distribution_map_or_bar",
+        "top_companies_table",
+        "high_value_segments_table"
+      ]
+    },
+    {
+      "page_id": "network_composition",
+      "page_title": "Network Composition",
+      "widgets": [
+        "contacts_by_industry",
+        "contacts_by_location",
+        "contacts_by_company",
+        "contacts_by_job_title_keyword",
+        "contacts_by_seniority",
+        "contacts_by_data_source",
+        "contacts_by_relationship_priority"
+      ]
+    },
+    {
+      "page_id": "career_targeting",
+      "page_title": "Career Targeting",
+      "widgets": [
+        "warmest_leads_table",
+        "coldest_leads_table",
+        "recruiter_contacts_table",
+        "target_company_contacts_table",
+        "ai_tech_contacts_table",
+        "nyc_mid_senior_company_email_table",
+        "estimated_interview_likelihood_summary"
+      ]
+    },
+    {
+      "page_id": "music_network",
+      "page_title": "Music and Creative Network",
+      "widgets": [
+        "music_contacts_kpi",
+        "music_contacts_by_type",
+        "music_contacts_by_location",
+        "music_company_domain_contacts",
+        "venue_promoter_contacts_table",
+        "label_pr_booking_contacts_table"
+      ]
+    },
+    {
+      "page_id": "job_opening_matchmaker",
+      "page_title": "Job Opening Matchmaker",
+      "widgets": [
+        "job_opening_input_form",
+        "matched_contacts_ranked_table",
+        "referral_pathway_summary",
+        "estimated_interview_likelihood_card",
+        "recommended_outreach_sequence"
+      ]
+    },
+    {
+      "page_id": "data_quality",
+      "page_title": "Data Quality and Coverage",
+      "widgets": [
+        "field_completeness_matrix",
+        "missing_email_contacts_table",
+        "unknown_relationship_contacts_table",
+        "duplicate_risk_table",
+        "enrichment_candidates_table"
+      ]
+    }
+  ],
+  "global_filters": [
+    {
+      "filter_id": "relationship_priority",
+      "label": "Relationship Priority",
+      "field": "relationship_priority",
+      "type": "multi_select"
+    },
+    {
+      "filter_id": "industry",
+      "label": "Industry",
+      "field": "job_industry",
+      "type": "multi_select"
+    },
+    {
+      "filter_id": "location",
+      "label": "Location",
+      "field": "location",
+      "type": "multi_select"
+    },
+    {
+      "filter_id": "company",
+      "label": "Company",
+      "field": "job_company",
+      "type": "searchable_multi_select"
+    },
+    {
+      "filter_id": "job_title_keyword",
+      "label": "Job Title Keyword",
+      "field": "job_title",
+      "type": "text_contains"
+    },
+    {
+      "filter_id": "has_email",
+      "label": "Has Email",
+      "field": "email_address",
+      "type": "boolean_presence"
+    },
+    {
+      "filter_id": "has_phone",
+      "label": "Has Phone",
+      "field": "phone_number",
+      "type": "boolean_presence"
+    },
+    {
+      "filter_id": "has_company_domain_email",
+      "label": "Has Company Email Domain",
+      "field": "email_address",
+      "type": "derived_boolean"
+    },
+    {
+      "filter_id": "seniority_level",
+      "label": "Seniority Level",
+      "field": "job_title",
+      "type": "derived_multi_select"
+    },
+    {
+      "filter_id": "data_source",
+      "label": "Data Source",
+      "field": "data_source",
+      "type": "multi_select"
+    }
+  ],
+  "derived_fields": {
+    "email_domain": {
+      "type": "string",
+      "logic": "lowercase substring after @ in email_address"
+    },
+    "email_domain_type": {
+      "type": "categorical",
+      "logic": "Classify email domain as company_domain, personal_domain, education_domain, government_domain, nonprofit_domain, unknown_domain.",
+      "personal_domains": [
+        "gmail.com",
+        "yahoo.com",
+        "hotmail.com",
+        "outlook.com",
+        "icloud.com",
+        "aol.com",
+        "me.com",
+        "msn.com",
+        "proton.me",
+        "protonmail.com"
+      ],
+      "education_patterns": [
+        ".edu"
+      ],
+      "government_patterns": [
+        ".gov",
+        ".mil"
+      ],
+      "company_domain_rule": "email domain exists and is not personal, not education, not government, and not blank"
+    },
+    "has_contact_info": {
+      "type": "boolean",
+      "logic": "email_address is not blank OR phone_number is not blank"
+    },
+    "has_complete_professional_context": {
+      "type": "boolean",
+      "logic": "job_title is not blank OR job_company is not blank OR job_industry is not blank"
+    },
+    "seniority_level": {
+      "type": "categorical",
+      "values": [
+        "Executive",
+        "Senior",
+        "Mid-Level",
+        "Early Career",
+        "Recruiter/Talent",
+        "Founder/Owner",
+        "Unknown"
+      ],
+      "classification_rules": {
+        "Executive": [
+          "chief",
+          "ceo",
+          "coo",
+          "cto",
+          "cfo",
+          "cmo",
+          "cio",
+          "president",
+          "executive director",
+          "managing director",
+          "general manager",
+          "partner"
+        ],
+        "Senior": [
+          "vp",
+          "vice president",
+          "director",
+          "head of",
+          "principal",
+          "senior manager",
+          "lead",
+          "staff",
+          "senior"
+        ],
+        "Mid-Level": [
+          "manager",
+          "consultant",
+          "analyst",
+          "specialist",
+          "associate",
+          "producer",
+          "strategist",
+          "program manager",
+          "project manager"
+        ],
+        "Recruiter/Talent": [
+          "recruiter",
+          "talent acquisition",
+          "people partner",
+          "hr business partner",
+          "sourcer",
+          "staffing"
+        ],
+        "Founder/Owner": [
+          "founder",
+          "co-founder",
+          "owner",
+          "principal owner"
+        ],
+        "Early Career": [
+          "intern",
+          "assistant",
+          "coordinator",
+          "student",
+          "fellow"
+        ]
+      }
+    },
+    "industry_cluster": {
+      "type": "categorical_multi_label",
+      "clusters": {
+        "Technology": [
+          "technology",
+          "software",
+          "saas",
+          "cloud",
+          "data",
+          "analytics",
+          "digital transformation",
+          "product",
+          "platform",
+          "cyber",
+          "it"
+        ],
+        "Artificial Intelligence": [
+          "ai",
+          "artificial intelligence",
+          "machine learning",
+          "ml",
+          "genai",
+          "generative ai",
+          "automation",
+          "agentic",
+          "copilot",
+          "llm"
+        ],
+        "Music and Entertainment": [
+          "music",
+          "record label",
+          "artist",
+          "dj",
+          "booking",
+          "venue",
+          "promoter",
+          "pr",
+          "playlist",
+          "tour",
+          "edm",
+          "entertainment",
+          "singer",
+          "producer",
+          "grammy"
+        ],
+        "Consulting and Professional Services": [
+          "consulting",
+          "consultant",
+          "advisory",
+          "strategy",
+          "deloitte",
+          "booz allen",
+          "capgemini",
+          "accenture",
+          "pwc",
+          "ey",
+          "kpmg",
+          "mckinsey",
+          "bain",
+          "bcg"
+        ],
+        "Government and Policy": [
+          "government",
+          "policy",
+          "dod",
+          "department of defense",
+          "public sector",
+          "federal",
+          "state department",
+          "congress",
+          "legislative"
+        ],
+        "Education and Alumni": [
+          "university",
+          "college",
+          "georgetown",
+          "american university",
+          "waynflete",
+          "student organization",
+          "alumni",
+          "school"
+        ],
+        "Finance and Banking": [
+          "finance",
+          "bank",
+          "investment",
+          "private equity",
+          "venture capital",
+          "asset management",
+          "jpmorgan",
+          "goldman",
+          "morgan stanley",
+          "blackrock"
+        ],
+        "Media and Creator Economy": [
+          "media",
+          "creator",
+          "content",
+          "youtube",
+          "spotify",
+          "streaming",
+          "influencer",
+          "publishing",
+          "journalism"
+        ]
+      }
+    },
+    "estimated_salary_range": {
+      "type": "categorical_estimate",
+      "logic": "Estimate likely salary band from job title seniority, function, industry, and company type. Directional only.",
+      "bands": [
+        "<$75K",
+        "$75K-$120K",
+        "$120K-$180K",
+        "$180K-$250K",
+        "$250K+",
+        "Unknown"
+      ]
+    },
+    "company_hiring_status": {
+      "type": "categorical_enrichment_field",
+      "values": [
+        "Actively Hiring",
+        "Likely Hiring",
+        "Unknown",
+        "Not Currently Hiring"
+      ],
+      "default": "Unknown",
+      "logic": "Requires external enrichment from job postings, company career pages, LinkedIn, Greenhouse, Lever, Ashby, Indeed, or manually maintained target-company list."
+    }
+  },
+  "kpi_definitions": [
+    {
+      "kpi_id": "total_contacts",
+      "label": "Total Contacts",
+      "calculation": "count_rows(dataset)",
+      "format": "integer"
+    },
+    {
+      "kpi_id": "contacts_with_email",
+      "label": "Contacts with Email",
+      "calculation": "count_rows(email_address is not blank)",
+      "format": "integer"
+    },
+    {
+      "kpi_id": "email_coverage_rate",
+      "label": "Email Coverage Rate",
+      "calculation": "contacts_with_email / total_contacts",
+      "format": "percentage"
+    },
+    {
+      "kpi_id": "contacts_with_phone",
+      "label": "Contacts with Phone",
+      "calculation": "count_rows(phone_number is not blank)",
+      "format": "integer"
+    },
+    {
+      "kpi_id": "phone_coverage_rate",
+      "label": "Phone Coverage Rate",
+      "calculation": "contacts_with_phone / total_contacts",
+      "format": "percentage"
+    },
+    {
+      "kpi_id": "contacts_with_job_context",
+      "label": "Contacts with Job Title or Company",
+      "calculation": "count_rows(job_title is not blank OR job_company is not blank)",
+      "format": "integer"
+    },
+    {
+      "kpi_id": "company_domain_contacts",
+      "label": "Company Email Domain Contacts",
+      "calculation": "count_rows(email_domain_type == company_domain)",
+      "format": "integer"
+    },
+    {
+      "kpi_id": "unique_companies",
+      "label": "Unique Companies",
+      "calculation": "count_distinct(normalized_company where normalized_company is not blank)",
+      "format": "integer"
+    },
+    {
+      "kpi_id": "warm_referral_contacts",
+      "label": "Warm Referral Contacts",
+      "calculation": "count_rows(relationship_priority == Warm Referral)",
+      "format": "integer"
+    },
+    {
+      "kpi_id": "tier_1_target_contacts",
+      "label": "Tier 1 Target Contacts",
+      "calculation": "count_rows(relationship_priority == Tier 1 Target)",
+      "format": "integer"
+    }
+  ],
+  "aggregation_definitions": [
+    {
+      "aggregation_id": "contacts_by_relationship_priority",
+      "group_by": [
+        "relationship_priority"
+      ],
+      "measures": [
+        "count_contacts",
+        "email_coverage_rate",
+        "phone_coverage_rate",
+        "company_domain_rate"
+      ],
+      "sort": "count_contacts_desc"
+    },
+    {
+      "aggregation_id": "contacts_by_industry_cluster",
+      "group_by": [
+        "industry_cluster"
+      ],
+      "measures": [
+        "count_contacts",
+        "unique_companies",
+        "company_domain_contacts",
+        "mid_senior_contacts"
+      ],
+      "sort": "count_contacts_desc"
+    },
+    {
+      "aggregation_id": "contacts_by_location_cluster",
+      "group_by": [
+        "location_cluster"
+      ],
+      "measures": [
+        "count_contacts",
+        "company_domain_contacts",
+        "warm_referral_contacts",
+        "tier_1_target_contacts"
+      ],
+      "sort": "count_contacts_desc"
+    },
+    {
+      "aggregation_id": "contacts_by_company",
+      "group_by": [
+        "normalized_company"
+      ],
+      "measures": [
+        "count_contacts",
+        "count_contacts_with_email",
+        "count_company_domain_contacts",
+        "count_mid_senior_contacts",
+        "count_warm_referrals",
+        "count_recruiters"
+      ],
+      "sort": "count_contacts_desc"
+    },
+    {
+      "aggregation_id": "contacts_by_job_title_keyword",
+      "group_by": [
+        "matched_job_title_keyword"
+      ],
+      "measures": [
+        "count_contacts",
+        "company_domain_contacts",
+        "warm_referral_contacts"
+      ],
+      "sort": "count_contacts_desc"
+    },
+    {
+      "aggregation_id": "contacts_by_estimated_salary_range",
+      "group_by": [
+        "estimated_salary_range"
+      ],
+      "measures": [
+        "count_contacts",
+        "company_domain_contacts",
+        "mid_senior_contacts"
+      ],
+      "sort": "salary_band_order"
+    },
+    {
+      "aggregation_id": "contacts_by_company_hiring_status",
+      "group_by": [
+        "company_hiring_status"
+      ],
+      "measures": [
+        "count_contacts",
+        "unique_companies",
+        "tier_1_target_contacts",
+        "warm_referral_contacts"
+      ],
+      "sort": "count_contacts_desc"
+    }
+  ],
+  "lead_scoring_model": {
+    "score_name": "network_lead_score",
+    "score_range": "0_to_100",
+    "weights": {
+      "relationship_priority_weight": 30,
+      "contactability_weight": 20,
+      "professional_relevance_weight": 20,
+      "company_domain_weight": 10,
+      "seniority_weight": 10,
+      "location_relevance_weight": 5,
+      "source_context_weight": 5
+    },
+    "lead_temperature_thresholds": {
+      "Hot Lead": {
+        "min_score": 80
+      },
+      "Warm Lead": {
+        "min_score": 60,
+        "max_score": 79
+      },
+      "Nurture Lead": {
+        "min_score": 40,
+        "max_score": 59
+      },
+      "Cold Lead": {
+        "max_score": 39
+      }
+    }
+  },
+  "job_opening_matchmaker": {
+    "module_id": "job_opening_matchmaker",
+    "input_fields": [
+      {
+        "field_id": "target_company",
+        "label": "Target Company",
+        "type": "text",
+        "required": true,
+        "example": "Adobe"
+      },
+      {
+        "field_id": "target_job_title",
+        "label": "Target Job Title",
+        "type": "text",
+        "required": true,
+        "example": "AI Transformation Lead"
+      },
+      {
+        "field_id": "target_location",
+        "label": "Target Location",
+        "type": "text",
+        "required": false,
+        "example": "New York"
+      },
+      {
+        "field_id": "target_industry",
+        "label": "Target Industry",
+        "type": "multi_select",
+        "required": false
+      },
+      {
+        "field_id": "job_description_keywords",
+        "label": "Job Description Keywords",
+        "type": "tag_list",
+        "required": false
+      }
+    ],
+    "matching_strategy": {
+      "candidate_pool_rules": [
+        "Exact or fuzzy match on target_company against normalized_company",
+        "Match email domain to target_company domain if company name is blank or ambiguous",
+        "Include recruiters and talent contacts if they share industry, company, or data source relevance",
+        "Include second-degree strategic contacts from same company domain or same data source context",
+        "Include contacts with matching job title keywords, primary skills, notes_context, or industry_cluster",
+        "Boost contacts in same location cluster as target_location",
+        "Exclude records with no name and no contact method"
+      ],
+      "score_name": "job_match_score",
+      "score_range": "0_to_100",
+      "weights": {
+        "company_match": 30,
+        "role_keyword_match": 20,
+        "relationship_strength": 20,
+        "contactability": 10,
+        "seniority_or_recruiting_influence": 10,
+        "location_match": 5,
+        "industry_match": 5
+      }
+    },
+    "estimated_interview_likelihood_model": {
+      "score_name": "estimated_interview_likelihood",
+      "score_range": "0_to_100",
+      "description": "Directional estimate based on internal relationship graph strength, contact match quality, job relevance, and availability of contact information.",
+      "conversion_bands": {
+        "High": {
+          "min_score": 75
+        },
+        "Medium": {
+          "min_score": 50,
+          "max_score": 74
+        },
+        "Low": {
+          "min_score": 25,
+          "max_score": 49
+        },
+        "Very Low": {
+          "max_score": 24
+        }
+      }
+    },
+    "output_fields": [
+      "rank",
+      "full_name",
+      "job_title",
+      "job_company",
+      "location",
+      "email_address",
+      "phone_number",
+      "relationship_priority",
+      "network_lead_score",
+      "job_match_score",
+      "match_reason",
+      "recommended_outreach_angle",
+      "data_source",
+      "notes_context"
+    ]
+  },
+  "recommended_database_tables": [
+    {
+      "table_name": "contacts",
+      "primary_key": "contact_id"
+    },
+    {
+      "table_name": "contact_features",
+      "primary_key": "contact_id"
+    },
+    {
+      "table_name": "companies",
+      "primary_key": "company_id"
+    },
+    {
+      "table_name": "job_opportunities",
+      "primary_key": "job_opportunity_id"
+    },
+    {
+      "table_name": "job_contact_matches",
+      "primary_key": "match_id"
+    },
+    {
+      "table_name": "outreach_actions",
+      "primary_key": "outreach_id"
+    }
+  ],
+  "quality_controls": {
+    "deduplication_keys": [
+      "normalized_email_address",
+      "digits_only_phone_number",
+      "normalized_full_name_plus_normalized_company",
+      "normalized_full_name_plus_source_context"
+    ],
+    "merge_rules": [
+      "Preserve richer non-empty fields over blanks",
+      "Append new data_source values instead of overwriting",
+      "Append useful notes_context without duplicating identical text",
+      "Do not overwrite a stronger relationship_priority with a weaker category unless explicitly instructed",
+      "Never add sensitive travel, residence, passport, DOB, clearance, or security disclosure details"
+    ]
+  },
+  "implementation_notes_for_claude_code": {
+    "recommended_stack": {
+      "frontend": "React or Next.js dashboard",
+      "ui": "Tailwind CSS with dashboard cards, searchable tables, filters, and charts",
+      "charts": "Recharts, Tremor, Nivo, or Plotly",
+      "backend": "Python FastAPI or Node.js API",
+      "database": "PostgreSQL or DuckDB for local prototype",
+      "data_processing": "Python pandas or Polars",
+      "deployment": "Vercel frontend plus Supabase/Postgres database"
+    },
+    "minimum_viable_dashboard": [
+      "Upload or load master CSV",
+      "Normalize fields and compute derived features",
+      "Render executive KPI cards",
+      "Render relationship, industry, location, and company breakdowns",
+      "Provide searchable/filterable contacts table",
+      "Implement lead scoring",
+      "Implement job-opening matchmaker input form",
+      "Return ranked contacts and estimated interview likelihood"
+    ]
+  }
+}
